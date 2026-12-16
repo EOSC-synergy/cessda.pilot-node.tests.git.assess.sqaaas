@@ -1,0 +1,62 @@
+config:
+  credentials: []
+  project_repos:
+    github.com/EOSC-synergy/sqaaas-tooling:
+      branch: fix/updatego
+      repo: https://github.com/EOSC-synergy/sqaaas-tooling
+    github.com/cessda/cessda.pilot-node.tests:
+      branch: main
+      repo: https://github.com/cessda/cessda.pilot-node.tests.git
+environment:
+  JPL_DOCKERFORCEBUILD: enabled
+  JPL_KEEPGOING: enabled
+sqa_criteria:
+  QC.Acc:
+    repos:
+      github.com/cessda/cessda.pilot-node.tests git:
+        commands:
+        - /usr/bin/env sh .sqa/script.rosewater_easygoing_chipmunk.sh
+        container: qc.acc_snow_clever_roc
+  QC.Doc:
+    repos:
+      github.com/cessda/cessda.pilot-node.tests find_doc_files.py:
+        commands:
+        - /usr/bin/env sh .sqa/script.magenta_peaceful_giraffe.sh
+        container: qc.doc_flamingo_independent_boa
+      github.com/cessda/cessda.pilot-node.tests git:
+        commands:
+        - /usr/bin/env sh .sqa/script.verdant_peppy_elk.sh
+        container: qc.doc_marigold_articulate_bear
+      github.com/cessda/cessda.pilot-node.tests markdownlint:
+        commands:
+        - /usr/bin/env sh .sqa/script.turmeric_dreamy_ibis.sh
+        container: qc.doc_sand_graceful_beaver
+  QC.Lic:
+    repos:
+      github.com/cessda/cessda.pilot-node.tests licensee:
+        commands:
+        - /usr/bin/env sh .sqa/script.rosewater_balanced_caribou.sh
+        container: qc.lic_silver_open_gecko
+  QC.Met:
+    repos:
+      github.com/cessda/cessda.pilot-node.tests cff-converter-python:
+        commands:
+        - /usr/bin/env sh .sqa/script.olive_grateful_piranha.sh
+        container: qc.met_arctic_determined_jellyfish
+  QC.Sty:
+    repos:
+      github.com/cessda/cessda.pilot-node.tests checkstyle:
+        commands:
+        - /usr/bin/env sh .sqa/script.tan_wondrous_seahorse.sh
+        container: qc.sty_scarlet_quirky_eagle
+      github.com/cessda/cessda.pilot-node.tests jsonlint:
+        commands:
+        - /usr/bin/env sh .sqa/script.horizon_honest_weasel.sh
+        container: qc.sty_pansy_worried_manatee
+  QC.Ver:
+    repos:
+      github.com/cessda/cessda.pilot-node.tests get_git_tags.py:
+        commands:
+        - /usr/bin/env sh .sqa/script.horizon_generous_iguana.sh
+        container: qc.ver_bluebell_studious_capybara
+timeout: 5400
